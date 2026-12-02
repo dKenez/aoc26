@@ -31,14 +31,14 @@ defmodule Day2 do
   end
 
   def sort_fn(x) do
-    order = "rvbgyo" |> String.graphemes() |> Enum.with_index() |> Map.new()
+    order = "rvbgyo"
+    |> String.graphemes()
+    |> Enum.with_index()
+    |> Map.new()
     order[x]
   end
 
-  def reduction_fn2(next, acc) do
-    next_order = elem(next, 0)
-    next_count = elem(next, 1)
-
+  def reduction_fn2({next_order, next_count}, acc) do
     next_pos = find_pos(next_order)
 
     %{:pos => next_pos, :dist => acc.dist + distance_to_next(acc.pos, next_pos) + (next_count - 1) * 6}
