@@ -33,17 +33,3 @@ defmodule Day01 do
     |> postprocess
   end
 end
-
-# example_1 = Day1.solve_1(File.read!("data/day1_test.txt"))
-# solution_1 = Day1.solve_1(File.read!("data/day1.txt"))
-
-# example_2 = Day1.solve_2(File.read!("data/day1_test.txt"))
-# solution_2 = Day1.solve_2(File.read!("data/day1.txt"))
-
-# IO.puts("Part 1")
-# IO.puts("Solution to example: " <> Integer.to_string(example_1))
-# IO.puts("Solution to problem: " <> Integer.to_string(solution_1))
-
-# IO.puts("Part 2")
-# IO.puts("Solution to example: " <> Integer.to_string(example_2))
-# IO.puts("Solution to problem: " <> Integer.to_string(solution_2))

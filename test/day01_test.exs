@@ -5,13 +5,13 @@ defmodule Day01Test do
 
   describe "part 1" do
     test "example" do
-      assert Day01.part1(@example) == 186276
+      assert Day01.part1(@example) == 186_276
     end
   end
 
   describe "part 2" do
     test "example" do
-      assert Day01.part2(@example) == 193050
+      assert Day01.part2(@example) == 193_050
     end
   end
 end
