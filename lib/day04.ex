@@ -25,10 +25,7 @@ defmodule Day04 do
   def find_pattern(broken_barcode) do
     1..String.length(broken_barcode)
     |> Enum.reduce_while(0, fn period, _ ->
-      # IO.inspect(label: "check_period")
-      # IO.inspect(broken_barcode, label: "broken_barcode")
       period_offset_is_valid = broken_barcode |> check_period(period)
-      # IO.inspect(period_offset_is_valid, label: "period_offset_is_valid")
 
       if !period_offset_is_valid do
         {:cont, 0}
@@ -39,8 +36,6 @@ defmodule Day04 do
   end
 
   def check_period(broken_barcode, period) do
-    # IO.inspect(label: "check_period")
-    # IO.inspect(period, label: "period")
     1..period
     |> Enum.reduce_while(true, fn offset, acc ->
       period_offset_is_valid = broken_barcode |> check_period_offset(period, offset)
@@ -51,14 +46,9 @@ defmodule Day04 do
         {:halt, false}
       end
     end)
-
-    # |> IO.inspect(label: "finish p")
   end
 
   def check_period_offset(broken_barcode, period, offset) do
-    # IO.inspect(label: "check_period_offset")
-    # IO.inspect(period, label: "period")
-    # IO.inspect(offset, label: "offset")
     uniq_in_period_offset =
       broken_barcode
       |> String.trim()
@@ -67,8 +57,6 @@ defmodule Day04 do
       |> Enum.take_every(period)
       |> Enum.reject(fn x -> x == "?" || x == "" end)
       |> Enum.uniq()
-
-    # |> IO.inspect(label: "finish po")
 
     (uniq_in_period_offset |> Enum.count() < 2 && true) || false
   end
